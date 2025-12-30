@@ -1,0 +1,14 @@
+name: Lead to Google Sheets (MVP)
+steps:
+  - type: transform
+    config:
+      mapping:
+        full_name: "{{input.name}}"
+        email: "{{input.email}}"
+        source: "{{input.source}}"
+      add_constants:
+        status: "new"
+  - type: output
+    config:
+      mode: "sheets"
+      columns: ["full_name", "email", "source", "status"]

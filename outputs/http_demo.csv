@@ -1,0 +1,2 @@
+echoed_email,http_origin,http_url,status
+ali@example.com,163.61.1.62,https://httpbin.org/get?email=ali%40example.com,http_ok

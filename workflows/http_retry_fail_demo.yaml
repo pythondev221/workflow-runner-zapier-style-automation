@@ -1,0 +1,19 @@
+name: HTTP Retry Fail Proof
+steps:
+  - type: http
+    config:
+      method: GET
+      url: "https://httpbin.org/status/500"
+      retries: 2
+      delay_sec: 1
+  - type: transform
+    config:
+      mapping:
+        email: "{{input.email}}"
+      add_constants:
+        status: "should_not_reach_here"
+  - type: output
+    config:
+      mode: "csv"
+      csv_path: "outputs/should_not_exist.csv"
+      columns: ["email", "status"]

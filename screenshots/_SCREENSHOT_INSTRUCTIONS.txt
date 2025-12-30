@@ -1,0 +1,12 @@
+﻿Take these 3 screenshots and save them into: PORTFOLIO_PACKAGE\screenshots
+
+1) workflow_yaml.png
+   - Open workflows\http_demo.yaml in Notepad and screenshot it.
+
+2) run_success.png
+   - In PowerShell run:
+     python -m src.runner --workflow workflows\http_demo.yaml --profile profiles\clientA.yaml --input inputs\sample_lead.json
+   - Screenshot the terminal after it finishes.
+
+3) output_csv.png
+   - Open outputs\http_demo.csv (Excel or Notepad) and screenshot the rows.

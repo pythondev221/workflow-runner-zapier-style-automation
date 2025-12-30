@@ -1,0 +1,23 @@
+name: HTTP Demo (MVP)
+steps:
+  - type: http
+    config:
+      method: GET
+      url: "https://httpbin.org/get"
+      params:
+        email: "{{input.email}}"
+      retries: 2
+      delay_sec: 1
+  - type: transform
+    config:
+      mapping:
+        echoed_email: "{{input.email}}"
+        http_origin: "{{http.response.origin}}"
+        http_url: "{{http.response.url}}"
+      add_constants:
+        status: "http_ok"
+  - type: output
+    config:
+      mode: "csv"
+      csv_path: "outputs/http_demo.csv"
+      columns: ["echoed_email", "http_origin", "http_url", "status"]

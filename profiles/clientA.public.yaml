@@ -1,0 +1,11 @@
+﻿@"
+name: clientA
+settings:
+  default_timeout_sec: 20
+
+google:
+  credentials_path: credentials.json
+  token_path: token.json
+  spreadsheet_id: 12Q-xB6WkxYyA-K_9wP12XbHf9F2ydjkvyJhQ_LMw6nw
+  worksheet_name: Sheet1
+"@ | Set-Content -Encoding utf8 .\profiles\clientA.yaml
